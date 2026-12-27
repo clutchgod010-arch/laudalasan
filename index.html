@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kanpur Streets — Multiplayer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="menu" class="overlay">
+  <div class="card">
+    <div class="eyebrow">ONLINE OPEN WORLD</div>
+    <h1>KANPUR <span>STREETS</span></h1>
+    <p class="sub">A shared city. Your crew. Your chaos.</p>
+    <label>YOUR IGN</label><input id="name" maxlength="16" placeholder="Enter player name" value="Player">
+    <button id="create">CREATE PRIVATE ROOM</button>
+    <div class="divider">OR JOIN YOUR FRIENDS</div>
+    <input id="code" maxlength="6" placeholder="ROOM CODE">
+    <button id="join" class="secondary">JOIN ROOM</button>
+    <p id="error"></p>
+    <small>WASD / arrows to drive or walk · E enter/exit car · Shift sprint</small>
+  </div>
+</div>
+<div id="hud" class="hidden">
+  <div class="topbar"><b>KANPUR <span>STREETS</span></b><span id="roomlabel">ROOM ------</span><button id="copy">COPY INVITE</button></div>
+  <div class="panel players"><h3>YOUR CREW <small id="count">0/12</small></h3><div id="playerlist"></div></div>
+  <div class="panel help"><b>CONTROLS</b><br>WASD — Move / drive<br>E — Enter / exit car<br>SHIFT — Sprint<br>Click a player to follow</div>
+  <div class="bottom"><span id="status">Connected</span><span id="coords">X 0 · Z 0</span><button id="leave">LEAVE ROOM</button></div>
+  <div id="toast"></div>
+</div>
+<canvas id="game"></canvas>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="game.js"></script>
+</body></html>
